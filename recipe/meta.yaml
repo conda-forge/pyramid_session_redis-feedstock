@@ -36,12 +36,6 @@ test:
     - python {{ python_min }}
 
 about:
-  home: https://github.com/jvanasco/pyramid_session_redis
-  summary: High performance and actively maintained server-side session framework for Pyramid and Redis.
-  license: CC0-1.0
-  license_file: LICENSE.txt
-
-about:
   home: https://pypi.org/project/{{ name }}/
   license: MIT
   license_family: MIT
