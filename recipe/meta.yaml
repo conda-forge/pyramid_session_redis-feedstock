@@ -1,5 +1,5 @@
 {% set name = "pyramid_session_redis" %}
-{% set version = "1.8.1" %}
+{% set version = "2.0.0" %}
 
 package:
   name: {{ name|lower }}
