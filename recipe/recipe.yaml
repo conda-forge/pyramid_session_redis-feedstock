@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/p/pyramid-session-redis/pyramid_session_redis-${{ version }}.tar.gz
-  sha256: 1c4281e516a1ad20ad932a1184fab60205a4d5833b41b335d79decfba896c29f
+  sha256: d278cad90875d104463a3b075a7bfe29253477dc3b1a215f57911d68e004e9b6
 
 build:
   number: 0
