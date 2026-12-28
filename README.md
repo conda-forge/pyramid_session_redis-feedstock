@@ -9,9 +9,9 @@ Package license: MIT
 
 Summary: Server-Side Sessions plugin for the Pyramid web framework.
 
-Development: https://https://github.com/jvanasco/pyramid_session_redis
+Development: https://https//github.com/jvanasco/pyramid_session_redis
 
-Documentation: https://https://github.com/jvanasco/pyramid_session_redis
+Documentation: https://https//github.com/jvanasco/pyramid_session_redis
 
 pyramid_session_redis is a mature, stable and actively maintained Server-Side
 Sessions plugin for the Pyramid web framework.
@@ -20,7 +20,6 @@ Originally, this library was a fork of pyramid_redis_sessions,
 focused on improvements and API changes designed for high performance
 (particularly with servers under load), and a slightly different API
 designed for developer convenience.
-
 
 Current build status
 ====================

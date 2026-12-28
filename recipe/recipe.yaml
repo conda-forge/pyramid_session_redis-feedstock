@@ -1,0 +1,60 @@
+schema_version: 1
+
+context:
+  name: pyramid_session_redis
+  version: "1.8.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pyramid-session-redis/pyramid_session_redis-${{ version }}.tar.gz
+  sha256: 1c4281e516a1ad20ad932a1184fab60205a4d5833b41b335d79decfba896c29f
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - redis-py >=4
+    - pyramid >=2
+    - zope.interface
+    - typing_extensions
+
+tests:
+  - python:
+      imports:
+        - pyramid_session_redis
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  license: MIT
+  license_file: LICENSE.txt
+  summary: Server-Side Sessions plugin for the Pyramid web framework.
+  description: |
+    pyramid_session_redis is a mature, stable and actively maintained Server-Side
+    Sessions plugin for the Pyramid web framework.
+
+    Originally, this library was a fork of pyramid_redis_sessions,
+    focused on improvements and API changes designed for high performance
+    (particularly with servers under load), and a slightly different API
+    designed for developer convenience.
+  homepage: https://pypi.org/project/${{ name }}/
+  repository: https://https://github.com/jvanasco/pyramid_session_redis
+  documentation: https://https://github.com/jvanasco/pyramid_session_redis
+
+extra:
+  recipe-maintainers:
+    - ChrisBarker-NOAA
+    - JamesMakela-NOAA
