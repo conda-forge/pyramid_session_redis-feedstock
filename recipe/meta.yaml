@@ -1,5 +1,5 @@
 {% set name = "pyramid_session_redis" %}
-{% set version = "2.0.0" %}
+{% set version = "1.8.1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/pyramid-session-redis-{{ version }}.tar.gz
-  sha256: d278cad90875d104463a3b075a7bfe29253477dc3b1a215f57911d68e004e9b6
+  sha256: 1c4281e516a1ad20ad932a1184fab60205a4d5833b41b335d79decfba896c29f
 
 build:
   noarch: python
@@ -24,7 +24,7 @@ requirements:
     - redis-py >=4
     - pyramid >=2
     - zope.interface
-    - typing_extensions >=4.1
+    - typing_extensions
 
 test:
   imports:
