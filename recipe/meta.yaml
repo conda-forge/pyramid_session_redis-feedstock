@@ -1,18 +1,18 @@
 {% set name = "pyramid_session_redis" %}
-{% set version = "1.6.3" %}
+{% set version = "2.0.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/pyramid_session_redis-{{ version }}.tar.gz
-  sha256: bbe74e27eb199cc565d45163d970a358a7084d41f46847f782fbdd1d84b9c8e9
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/pyramid-session-redis-{{ version }}.tar.gz
+  sha256: d278cad90875d104463a3b075a7bfe29253477dc3b1a215f57911d68e004e9b6
 
 build:
   noarch: python
   script: {{ PYTHON }} -m pip install . -vv
-  number: 1
+  number: 0
 
 requirements:
   host:
@@ -21,9 +21,10 @@ requirements:
     - pip
   run:
     - python >={{ python_min }}
-    - redis-py >=2.10
+    - redis-py >=4
     - pyramid >=2
-    - six
+    - zope.interface
+    - typing_extensions >=4.1
 
 test:
   imports:
@@ -54,8 +55,8 @@ about:
       focused on improvements and API changes designed for high performance
       (particularly with servers under load), and a slightly different API
       designed for developer convenience.
-  dev_url: https://github.com/ericrasmussen/pyramid_redis_sessions
-  doc_url: https://github.com/ericrasmussen/pyramid_redis_sessions
+  dev_url: https://https://github.com/jvanasco/pyramid_session_redis
+  doc_url: https://https://github.com/jvanasco/pyramid_session_redis
 
 extra:
   recipe-maintainers:
