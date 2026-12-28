@@ -1,0 +1,49 @@
+schema_version: 1
+
+context:
+  version: "2.0.0"
+
+package:
+  name: pyramid-session-redis
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/p/pyramid-session-redis/pyramid_session_redis-${{ version }}.tar.gz
+  sha256: d278cad90875d104463a3b075a7bfe29253477dc3b1a215f57911d68e004e9b6
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools >=64
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - redis-py >=4.0.0
+    - pyramid >=2
+    - zope.interface
+    - typing_extensions >=4.1
+
+tests:
+  - python:
+      imports:
+        - pyramid_session_redis
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+      pip_check: true
+
+about:
+  summary: High performance and actively maintained server-side session framework for Pyramid and Redis.
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://github.com/jvanasco/pyramid_session_redis
+
+extra:
+  recipe-maintainers:
+    - ChrisBarker-NOAA
+    - JamesMakela-NOAA
